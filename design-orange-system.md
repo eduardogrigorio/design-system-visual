@@ -536,6 +536,45 @@ A profundidade vem do **brilho** e da diferença de tons de cinza, não de sombr
 - Gráficos mantêm legibilidade com rolagem horizontal interna, sem espremer rótulos.
 - Brilho radial e textura de pontos reduzem de intensidade no mobile.
 
+## Planilhas (Google Sheets)
+
+O sistema também vale para planilhas. A tríade preto, laranja e branco se mantém; o que muda é que a grade de células substitui o grid de página.
+
+### Superfícies e grade
+- Esconda as linhas de grade da planilha. A estrutura vem das superfícies e das bordas `{colors.hairline}` de 1px.
+- Pinte a aba inteira de `{colors.canvas}`, inclusive as linhas e colunas vazias. Nenhuma célula fica com fundo branco.
+- Blocos de dados (ficha, indicadores, parâmetros, rankings) usam `{colors.surface-card}`; o cabeçalho de cada bloco usa `{colors.surface-card-elevated}`.
+- Colunas calculadas (fórmulas) ficam em `{colors.surface-card}`; colunas de entrada ficam em `{colors.canvas}`. Assim o leitor vê o que digitar e o que não mexer.
+- Células para o usuário preencher depois (data da compra, valor pago) usam `{colors.surface-card-elevated}`.
+
+### Sem buracos entre blocos
+- Nenhum bloco pode ter uma coluna vazia no meio. Quando uma coluna é usada mais abaixo (por exemplo, na tabela de histórico) mas fica vazia na área do bloco, mescle a célula de valor com a vizinha linha a linha (mesclar linhas, não tudo), até o bloco encostar no próximo.
+- Entre dois blocos lado a lado, use uma borda esquerda média em `{colors.canvas}` como calha, em vez de deixar uma coluna em branco.
+- Todo bloco de dados tem fundo de card, inclusive os resultados de `QUERY` e rankings; texto solto sobre o canvas parece inacabado.
+- Gráficos ficam ancorados logo após o último bloco da faixa, sem coluna vazia antes.
+
+### Tipografia
+- Títulos de seção e números de destaque em Sora, sem negrito (o negrito do Sheets é 700, acima do permitido para títulos).
+- Títulos em duas cores com rich text (`textFormatRuns`): a ideia em `{colors.ink}`, o resultado em `{colors.primary}`. Ex.: "Compras **Eduardo**", "Lista de **compras**".
+- Corpo, rótulos e cabeçalhos de tabela em Manrope. Cabeçalhos de tabela em `{colors.muted}`, 9pt, centralizados.
+- Rótulos da coluna da esquerda de um bloco em `{colors.muted}`, 9pt; valores em `{colors.body}` ou `{colors.ink}`.
+
+### Destaque e estados
+- O laranja aparece só no que importa: o menor preço, o total principal, a linha da melhor oferta e a série do gráfico.
+- A linha vencedora de uma tabela (ex.: menor preço) ganha fundo `{colors.surface-card-elevated}` e texto `{colors.primary}` por formatação condicional.
+- Status são pílulas: pendente em `{colors.warning}`, concluído em `{colors.success}`, sempre com texto `{colors.on-primary}`.
+- Valores fora do limite (acima do orçamento, folga negativa) usam `{colors.error}` só no texto.
+- Cor da aba: painel principal em `{colors.primary}`; abas de itens pendentes em `{colors.warning}`.
+
+### Gráficos
+- Fundo `{colors.surface-card}`, título em Sora `{colors.ink}` sem negrito, eixos em `{colors.muted}`.
+- Uma série em `{colors.primary}`, linha de 3px, pontos circulares e rótulo de valor em `{colors.body}`. Sem legenda quando há uma só série.
+
+### Detalhes práticos
+- Em planilhas com localidade pt_BR, fórmulas usam ponto e vírgula como separador.
+- Confira colunas com valores em destaque: o número grande não pode ficar cortado. Ajuste a largura ou mescle com a vizinha.
+- Textos longos (instruções, especificações) usam quebra de linha e alinhamento vertical ao meio; títulos de seção não quebram (transbordam).
+
 ## Iteration Guide
 
 1. Trabalhe um componente por vez, referenciando a chave YAML (`{component.stat-card}`).
