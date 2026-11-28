@@ -64,6 +64,7 @@ O guia define:
 - raios de borda e níveis de elevação;
 - cards, botões, campos, menus e navegação;
 - brilho, contraste, profundidade e uso de ícones;
+- regras para planilhas Google Sheets (superfícies, blocos sem colunas vazias, títulos em duas cores, estados e gráficos);
 - adaptação para diferentes fluxos, modelos e funções.
 
 Antes de criar uma nova tela, consulte o guia visual.
